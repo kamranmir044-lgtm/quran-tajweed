@@ -1,5 +1,5 @@
 // Quran with Tajweed service worker: caches the app so it works with no internet.
-const CACHE = "quran-with-tajweed-v1";
+const CACHE = "quran-with-tajweed-v2";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./maskable-512.png"];
 
 self.addEventListener("install", e => {
@@ -19,7 +19,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   // Everything else (own files and Google Fonts): cache first, then fill the cache.
-  if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.host)) {
+  if (url.origin === location.origin || /^(fonts\.(googleapis|gstatic)\.com|api\.alquran\.cloud)$/.test(url.host)) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
       if (r && (r.ok || r.type === "opaque")) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return r;
